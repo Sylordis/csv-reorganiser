@@ -99,7 +99,7 @@ public final class CSVReorganiserCLIMain {
 			fatal("Files check was unsuccessful.");
 		// Operations
 		try {
-			ReorgConfiguration cfg = ReorgConfiguration.fromFile(cfgFile);
+			ReorgConfiguration cfg = ReorgConfiguration.fromFile(cfgFile, engine);
 			Reorganiser model = new Reorganiser(cfg, targetFile, srcFiles);
 			model.reorganise();
 		} catch (IOException e) {
@@ -138,8 +138,13 @@ public final class CSVReorganiserCLIMain {
 			} else {
 				if (cli.hasOption(optionEngine))
 					engine = new EngineFactory().getEngineFromId(cli.getOptionValue(optionEngine));
-				reorganise(args, engine);
+				String[] paths = cli.getArgs();
+				if (File.separatorChar == '\\')
+					paths = CygwinPaths.convert(paths, System.getenv("PATH"));
+				reorganise(paths, engine);
 			}
+		} catch (IOException e) {
+			fatal("Cannot convert Cygwin file paths: " + e.getMessage());
 		} catch (ParseException e) {
 			logger.error(e);
 		}

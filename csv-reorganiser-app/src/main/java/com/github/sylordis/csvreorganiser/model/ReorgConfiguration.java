@@ -135,7 +135,7 @@ public class ReorgConfiguration {
 		// Local engine is not specified, set it to file's
 		if (this.engine == null) {
 				this.engine = fileEngine;
-		} else if (fileEngine != null && fileEngine.equals(engine)) {
+		} else if (fileEngine != null && fileEngine.getClass() != engine.getClass()) {
 			// Local engine is specified, check if they are different
 			throw new EngineException("Configuration file specifies different engine that the one used");
 		}

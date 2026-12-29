@@ -67,6 +67,20 @@ With:
 
 Run with `--help` for full documentation and options.
 
+#### Cygwin
+
+When running Windows Java from Cygwin, keep Cygwin's `bin` directory on
+`PATH`. The CLI uses `cygpath` to convert absolute POSIX paths for the YAML
+file, all CSV inputs and the output, including paths expanded by the shell.
+
+```sh
+java -jar csv-reorganiser.jar "$HOME/config.yaml" /cygdrive/d/data/in.csv "$HOME/out.csv"
+```
+
+Use the actual name of your JAR. With Cygwin on `PATH`, a single leading
+slash selects a Cygwin path. Use a drive letter for a Windows root path.
+Relative paths, Windows drive paths and UNC paths pass through unchanged.
+
 #### Engines
 
 There are 2 engines in the CSV reorganiser. For each engine, the configuration file is written in a slight different way.
